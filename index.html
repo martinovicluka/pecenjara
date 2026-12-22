@@ -1,0 +1,67 @@
+<!doctype html>
+<html lang="sr-Cyrl">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#090909">
+  <meta name="color-scheme" content="dark">
+  <meta name="description" content="Тајни Деда Мраз — Печењара Форевер">
+  <title>СРЕЋНИ ПРАЗНИЦИ!</title>
+  <link rel="stylesheet" href="./styles.css">
+</head>
+<body>
+  <main class="app-shell">
+    <header class="hero-copy">
+      <h1>СРЕЋНИ ПРАЗНИЦИ!</h1>
+      <p>Тајни Деда Мраз</p>
+    </header>
+
+    <section
+      class="viewer"
+      id="viewer"
+      tabindex="0"
+      role="application"
+      aria-label="Интерактивни приказ фигурице. Превуци лево или десно за ротацију, горе или доле за поглед одозго или одоздо."
+    >
+      <div class="viewer-glow" aria-hidden="true"></div>
+
+      <div class="figure-stage" id="figureStage">
+        <img
+          class="figure-image is-visible"
+          id="figureImageA"
+          src="./assets/front.png"
+          alt="Фигурица Печењара Форевер"
+          draggable="false"
+        >
+        <img
+          class="figure-image"
+          id="figureImageB"
+          alt=""
+          draggable="false"
+          aria-hidden="true"
+        >
+      </div>
+
+      <div class="viewer-loading" id="viewerLoading" aria-live="polite">
+        Учитавање…
+      </div>
+
+      <div class="viewer-error" id="viewerError" hidden>
+        Не могу да учитам овај угао.
+      </div>
+    </section>
+
+    <p class="drag-hint" aria-hidden="true">
+      <span>↔</span> Повуци за ротацију <span class="hint-separator">·</span> <span>↕</span> поглед одозго/одоздо
+    </p>
+
+    <button class="brainrot-button" id="brainrotButton" type="button" disabled>
+      ПРИТИСНИ ЗА БРЕЈНРОТ
+    </button>
+
+    <p class="status-message" id="statusMessage" aria-live="polite"></p>
+  </main>
+
+  <script src="./app.js" defer></script>
+</body>
+</html>

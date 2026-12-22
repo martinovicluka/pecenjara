@@ -1,0 +1,299 @@
+:root {
+  --bg: #080808;
+  --bg-soft: #101010;
+  --text: #f7f3ed;
+  --muted: #9f9a92;
+  --accent: #ff6a22;
+  --accent-hot: #ff8a38;
+  --accent-shadow: rgba(255, 106, 34, 0.34);
+  --danger: #ff9d8f;
+  --viewer-max: 590px;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html,
+body {
+  min-height: 100%;
+  margin: 0;
+  background: var(--bg);
+}
+
+html {
+  -webkit-text-size-adjust: 100%;
+}
+
+body {
+  min-height: 100svh;
+  overflow-x: hidden;
+  color: var(--text);
+  font-family: Inter, ui-sans-serif, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+  background:
+    radial-gradient(circle at 50% 38%, rgba(255, 102, 28, 0.09), transparent 31rem),
+    linear-gradient(180deg, #0b0b0b 0%, #070707 72%, #050505 100%);
+}
+
+button,
+input,
+textarea,
+select {
+  font: inherit;
+}
+
+.app-shell {
+  width: min(100%, 720px);
+  min-height: 100svh;
+  margin: 0 auto;
+  padding:
+    max(22px, env(safe-area-inset-top))
+    18px
+    max(24px, env(safe-area-inset-bottom));
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+.hero-copy {
+  width: 100%;
+  text-align: center;
+  position: relative;
+  z-index: 3;
+}
+
+.hero-copy h1 {
+  margin: 0;
+  font-size: clamp(1.9rem, 8.2vw, 3.25rem);
+  line-height: 0.98;
+  letter-spacing: -0.045em;
+  font-weight: 900;
+  text-wrap: balance;
+}
+
+.hero-copy p {
+  margin: 9px 0 0;
+  color: var(--muted);
+  font-size: 0.78rem;
+  font-weight: 700;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+}
+
+.viewer {
+  width: min(100%, var(--viewer-max));
+  height: clamp(430px, 60svh, 620px);
+  margin-top: 8px;
+  position: relative;
+  display: grid;
+  place-items: center;
+  isolation: isolate;
+  perspective: 900px;
+  touch-action: none;
+  user-select: none;
+  -webkit-user-select: none;
+  cursor: grab;
+  outline: none;
+}
+
+.viewer:active {
+  cursor: grabbing;
+}
+
+.viewer:focus-visible {
+  border-radius: 22px;
+  box-shadow: 0 0 0 2px rgba(255, 255, 255, 0.65);
+}
+
+.viewer-glow {
+  position: absolute;
+  width: 75%;
+  aspect-ratio: 1;
+  border-radius: 50%;
+  background: radial-gradient(circle, rgba(255, 104, 28, 0.19) 0%, rgba(255, 104, 28, 0.07) 39%, transparent 70%);
+  filter: blur(12px);
+  transform: translateY(10%);
+  z-index: -2;
+  pointer-events: none;
+}
+
+.figure-stage {
+  width: 100%;
+  height: 100%;
+  position: relative;
+  display: grid;
+  place-items: center;
+  transform-style: preserve-3d;
+  will-change: transform;
+  transition: transform 180ms cubic-bezier(.2,.8,.2,1), filter 250ms ease;
+}
+
+.figure-stage.is-dragging {
+  transition: filter 250ms ease;
+}
+
+.figure-stage.is-playing {
+  filter: drop-shadow(0 20px 34px rgba(0, 0, 0, 0.42)) drop-shadow(0 0 24px rgba(255, 106, 34, 0.08));
+}
+
+.figure-stage.is-playing .figure-image.is-visible {
+  animation: figure-pulse 900ms ease-in-out infinite;
+}
+
+.figure-image {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  object-position: 50% 50%;
+  opacity: 0;
+  transform: scale(0.985);
+  transition: opacity 145ms ease, transform 180ms ease;
+  pointer-events: none;
+  -webkit-user-drag: none;
+  filter: drop-shadow(0 20px 30px rgba(0, 0, 0, 0.42));
+}
+
+.figure-image.is-visible {
+  opacity: 1;
+  transform: scale(1);
+}
+
+.viewer-loading,
+.viewer-error {
+  position: absolute;
+  left: 50%;
+  bottom: 8%;
+  transform: translateX(-50%);
+  padding: 7px 10px;
+  border: 1px solid rgba(255, 255, 255, 0.09);
+  border-radius: 999px;
+  background: rgba(10, 10, 10, 0.72);
+  backdrop-filter: blur(8px);
+  color: var(--muted);
+  font-size: 0.72rem;
+  font-weight: 700;
+  white-space: nowrap;
+  pointer-events: none;
+}
+
+.viewer-error {
+  color: var(--danger);
+}
+
+.drag-hint {
+  margin: -2px 0 14px;
+  color: #7f7a74;
+  font-size: 0.74rem;
+  line-height: 1.35;
+  text-align: center;
+  font-weight: 650;
+}
+
+.drag-hint span {
+  color: #bbb4ab;
+}
+
+.drag-hint .hint-separator {
+  margin-inline: 0.22rem;
+  color: #57534f;
+}
+
+.brainrot-button {
+  width: min(100%, 430px);
+  min-height: 58px;
+  border: 0;
+  border-radius: 17px;
+  padding: 16px 22px;
+  color: #160803;
+  background: linear-gradient(180deg, var(--accent-hot), var(--accent));
+  box-shadow:
+    0 12px 30px var(--accent-shadow),
+    inset 0 1px 0 rgba(255, 255, 255, 0.26);
+  font-size: clamp(0.96rem, 4vw, 1.08rem);
+  font-weight: 950;
+  letter-spacing: 0.025em;
+  cursor: pointer;
+  -webkit-tap-highlight-color: transparent;
+  transition: transform 110ms ease, box-shadow 160ms ease, filter 160ms ease, opacity 160ms ease;
+}
+
+.brainrot-button:hover:not(:disabled) {
+  filter: brightness(1.04);
+  box-shadow:
+    0 14px 36px rgba(255, 106, 34, 0.4),
+    inset 0 1px 0 rgba(255, 255, 255, 0.26);
+}
+
+.brainrot-button:active:not(:disabled) {
+  transform: translateY(2px) scale(0.987);
+}
+
+.brainrot-button:focus-visible {
+  outline: 3px solid rgba(255, 255, 255, 0.78);
+  outline-offset: 4px;
+}
+
+.brainrot-button:disabled {
+  cursor: default;
+  opacity: 0.6;
+  box-shadow: none;
+}
+
+.status-message {
+  min-height: 1.25rem;
+  margin: 9px 0 0;
+  color: var(--muted);
+  font-size: 0.72rem;
+  text-align: center;
+}
+
+@keyframes figure-pulse {
+  0%, 100% {
+    transform: translateY(0) scale(1);
+  }
+  45% {
+    transform: translateY(-4px) scale(1.006);
+  }
+  70% {
+    transform: translateY(-1px) scale(0.998);
+  }
+}
+
+@media (max-height: 740px) {
+  .app-shell {
+    padding-top: max(14px, env(safe-area-inset-top));
+  }
+
+  .viewer {
+    height: clamp(350px, 55svh, 475px);
+    margin-top: 0;
+  }
+
+  .drag-hint {
+    margin-bottom: 10px;
+  }
+}
+
+@media (min-width: 700px) {
+  .app-shell {
+    justify-content: center;
+    padding-block: 32px;
+  }
+
+  .viewer {
+    height: min(64svh, 620px);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    scroll-behavior: auto !important;
+    animation-duration: 0.001ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.001ms !important;
+  }
+}
