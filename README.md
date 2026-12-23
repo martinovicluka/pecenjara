@@ -136,3 +136,5 @@ If you use a repository named exactly `YOUR-USERNAME.github.io`, GitHub Pages ca
 ## Image notes
 
 The six supplied source images were normalized to transparent PNG files at 1444×2018 px and are preloaded when the page opens so switching angles feels immediate.
+
+Updated audio collection.
